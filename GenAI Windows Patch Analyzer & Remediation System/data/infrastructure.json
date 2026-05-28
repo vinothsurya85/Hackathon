@@ -1,0 +1,125 @@
+{
+  "systems": {
+    "server-01": {
+      "hostname": "server-01.corp.local",
+      "os_version": "Windows Server 2022 Datacenter",
+      "role": "Domain Controller",
+      "criticality": "high",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log",
+        "cbs": "C:/Windows/Logs/CBS/CBS.log"
+      },
+      "last_patch_scan": "2024-01-15T08:30:00Z",
+      "wsus_target_group": "Critical-Servers"
+    },
+    "server-02": {
+      "hostname": "server-02.corp.local",
+      "os_version": "Windows Server 2019 Standard",
+      "role": "File Server",
+      "criticality": "high",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log",
+        "cbs": "C:/Windows/Logs/CBS/CBS.log"
+      },
+      "last_patch_scan": "2024-05-10T02:15:00Z",
+      "wsus_target_group": "Critical-Servers"
+    },
+    "server-03": {
+      "hostname": "server-03.corp.local",
+      "os_version": "Windows Server 2016 Datacenter",
+      "role": "Application Server",
+      "criticality": "medium",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log"
+      },
+      "last_patch_scan": "2024-05-12T03:20:00Z",
+      "wsus_target_group": "App-Servers",
+      "failure_scenario": true
+    },
+    "server-04": {
+      "hostname": "server-04.corp.local",
+      "os_version": "Windows Server 2019 Datacenter",
+      "role": "Database Server",
+      "criticality": "high",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log",
+        "cbs": "C:/Windows/Logs/CBS/CBS.log"
+      },
+      "last_patch_scan": "2024-05-08T23:45:00Z",
+      "wsus_target_group": "DB-Servers",
+      "failure_scenario": true
+    },
+    "server-05": {
+      "hostname": "server-05.corp.local",
+      "os_version": "Windows Server 2022 Datacenter",
+      "role": "Web Server",
+      "criticality": "medium",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log"
+      },
+      "last_patch_scan": "2024-05-14T01:05:00Z",
+      "wsus_target_group": "Web-Servers",
+      "failure_scenario": true
+    },
+    "server-06": {
+      "hostname": "server-06.corp.local",
+      "os_version": "Windows Server 2019 Standard",
+      "role": "CI/CD Runner",
+      "criticality": "low",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log"
+      },
+      "last_patch_scan": "2024-05-11T04:30:00Z",
+      "wsus_target_group": "Infra-Servers",
+      "failure_scenario": true
+    },
+    "server-07": {
+      "hostname": "server-07.corp.local",
+      "os_version": "Windows Server 2016 Standard",
+      "role": "Backup Server",
+      "criticality": "medium",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log",
+        "cbs": "C:/Windows/Logs/CBS/CBS.log"
+      },
+      "last_patch_scan": "2024-05-09T05:00:00Z",
+      "wsus_target_group": "Backup-Servers",
+      "failure_scenario": true
+    },
+    "server-08": {
+      "hostname": "server-08.corp.local",
+      "os_version": "Windows 10 Enterprise",
+      "role": "Edge Device",
+      "criticality": "low",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log"
+      },
+      "last_patch_scan": "2024-05-13T06:10:00Z",
+      "wsus_target_group": "Edge-Devices"
+    },
+    "server-09": {
+      "hostname": "server-09.corp.local",
+      "os_version": "Windows Server 2022 Standard",
+      "role": "Monitoring",
+      "criticality": "medium",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log"
+      },
+      "last_patch_scan": "2024-05-07T07:25:00Z",
+      "wsus_target_group": "Monitoring"
+    },
+    "server-10": {
+      "hostname": "server-10.corp.local",
+      "os_version": "Windows Server 2019 Datacenter",
+      "role": "Test Lab",
+      "criticality": "low",
+      "logs": {
+        "windows_update": "C:/Windows/Logs/WindowsUpdate/WindowsUpdate.log"
+      },
+      "last_patch_scan": "2024-05-06T09:00:00Z",
+      "wsus_target_group": "Test-Lab"
+    }
+  },
+  "wsus_server": "wsus.corp.local:8530",
+  "maintenance_window": "Sunday 02:00-06:00 UTC"
+}

@@ -1,0 +1,46 @@
+{
+  "codes": {
+    "0x8024402F": {
+      "description": "WU_E_PT_HTTP_STATUS_SERVER_ERROR - Connection timeout to WSUS/Windows Update",
+      "common_causes": [
+        "Network firewall blocking port 8530/443",
+        "WSUS server unreachable",
+        "Proxy configuration missing",
+        "DNS resolution failure"
+      ],
+      "remediation": [
+        "Test connectivity: Test-NetConnection wsus-server -Port 8530",
+        "Verify proxy: netsh winhttp show proxy",
+        "Flush DNS: ipconfig /flushdns",
+        "Check Windows Update service dependencies"
+      ]
+    },
+    "0x80070BC9": {
+      "description": "ERROR_REBOOT_REQUIRED - System reboot pending before installation",
+      "common_causes": [
+        "Previous update installation not completed",
+        "Pending file rename operations",
+        "System awaiting restart for component updates"
+      ],
+      "remediation": [
+        "Check pending reboot: Get-ItemProperty 'HKLM:\\System\\CurrentControlSet\\Control\\Session Manager' -Name PendingFileRenameOperations -ErrorAction SilentlyContinue",
+        "Schedule and execute reboot",
+        "After reboot, retry patch installation"
+      ]
+    },
+    "0x80073712": {
+      "description": "ERROR_SXS_COMPONENT_STORE_CORRUPT - Component store corruption",
+      "common_causes": [
+        "Interrupted previous update",
+        "Disk errors",
+        "Third-party software interference"
+      ],
+      "remediation": [
+        "Run DISM: DISM /Online /Cleanup-Image /RestoreHealth",
+        "Run SFC: sfc /scannow",
+        "Check disk: chkdsk C: /f",
+        "Retry update after repairs"
+      ]
+    }
+  }
+}
